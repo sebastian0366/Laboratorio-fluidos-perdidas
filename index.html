@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escenario · Acueducto de una vereda</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#1b2530;--mut:#5a6876;--line:#d3dae1;--acc:#1c5d99;--w:#5b9bd5;--warn:#a8500a;--bad:#b3261e;--ok:#2e7d32}
+@media(prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1b2128;--fg:#e3e7eb;--mut:#98a5b2;--line:#323d49;--acc:#6aa9e0;--w:#4a8cc4;--warn:#e69a4c;--bad:#ef7b72;--ok:#78c07c}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Georgia,serif;background:var(--bg);color:var(--fg)}
+header{padding:16px 24px 14px;border-bottom:2px solid var(--fg);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:1.3rem;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.inst{margin-top:6px;font:500 .85rem/1.4 system-ui,sans-serif;color:var(--fg)}.inst span{display:block;color:var(--mut);font-weight:400}
+.logo-utp{height:68px;width:auto;flex-shrink:0}
+main{max-width:1180px;margin:0 auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:1rem;margin:0 0 8px}label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:2px}
+input,select,button{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg)}
+button{cursor:pointer}button.p{background:var(--acc);color:#fff;border-color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--fg);font:11px system-ui,sans-serif}
+.m{color:var(--mut);font-size:.85rem}.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.ro div{border:1px solid var(--line);padding:6px 8px;border-radius:3px}.ro b{display:block;font:600 1.15rem system-ui,sans-serif}.ro span{font-size:.78rem;color:var(--mut)}
+input[type=range]{width:100%;padding:0}.rt{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.ok{color:var(--ok)}.no{color:var(--bad)}.warn{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font:.85rem system-ui,sans-serif}th,td{border:1px solid var(--line);padding:4px 6px;text-align:right}th{background:var(--bg)}
+.fl{animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}.sp{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.fl,.sp{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Escenario · Pérdidas de energía en la red de una vereda</h1>
+    <p>¿Cuánta energía pierde el agua en cada tramo y cuánta presión le llega a cada casa?</p>
+    <div class="inst">
+      Universidad Tecnológica de Pereira
+      <span>Facultad de Mecánica Aplicada</span>
+      <span>Simulador diseñado por: MSc. Sebastián Agudelo</span>
+    </div>
+  </div>
+  <!-- Logotipo institucional UTP vectorial -->
+  <svg class="logo-utp" viewBox="0 0 420 265" role="img" aria-label="Logo Universidad Tecnológica de Pereira">
+    <polygon points="10,45 55,0 55,155 10,155" fill="#B5BD00"/>
+    <polygon points="55,120 140,120 105,155 55,155" fill="#7D745C"/>
+    <polygon points="105,40 140,40 140,120 105,155" fill="#174A3C"/>
+    <polygon points="105,40 140,5 215,5 180,40" fill="#109A48"/>
+    <polygon points="180,40 215,5 290,5 255,40" fill="#183863"/>
+    <polygon points="180,40 215,40 215,155 180,155" fill="#1A75BB"/>
+    <polygon points="255,40 290,5 375,5 410,40" fill="#E31C24"/>
+    <polygon points="375,40 410,40 410,80 375,115" fill="#F37021"/>
+    <polygon points="295,80 375,80 375,115 295,115" fill="#FDB913"/>
+    <polygon points="295,80 330,115 330,155 295,155" fill="#7B1831"/>
+    <text x="210" y="202" text-anchor="middle" style="font:700 35px 'Trebuchet MS',system-ui,sans-serif;fill:var(--fg);letter-spacing:-0.5px">Universidad Tecnológica</text>
+    <text x="210" y="242" text-anchor="middle" style="font:700 35px 'Trebuchet MS',system-ui,sans-serif;fill:var(--fg);letter-spacing:-0.5px">de Pereira</text>
+  </svg>
+</header>
+<main>
+  <!-- Configuración inicial -->
+  <section class="card" id="setup">
+    <h2>Datos asignados por el docente</h2>
+    <div class="row">
+      <div><label for="H">Altura del tanque sobre las casas (m)</label><input id="H" type="number" value="25" min="5" max="150"></div>
+      <div><label for="L">Longitud de la red (m)</label><input id="L" type="number" value="600" min="50" max="3000"></div>
+      <div><label for="N">Número de casas</label><input id="N" type="number" value="12" min="2" max="30"></div>
+      <button class="p" id="go">Iniciar</button>
+    </div>
+    <p class="m" id="err" role="alert"></p>
+  </section>
+
+  <!-- Simulador principal -->
+  <div id="app" hidden>
+    <section class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="m" id="res"></div>
+        <button id="chg">Cambiar datos</button>
+      </div>
+    </section>
+
+    <div class="g2">
+      <!-- Perfil energético SVG -->
+      <section class="card">
+        <h2>La energía a lo largo de la tubería</h2>
+        <svg id="sv" viewBox="0 0 640 312" role="img" aria-label="Perfil de la red con línea de energía y línea piezométrica"></svg>
+        <div class="ro" id="ro"></div>
+        <p id="est"></p>
+      </section>
+
+      <!-- Panel de control y diseño -->
+      <section class="card">
+        <h2>Tu diseño</h2>
+        <label for="m1">Material</label><select id="m1"></select>
+        <label for="da" style="margin-top:8px">Diámetro de la primera mitad de la red (cerca del tanque)</label><select id="da"></select>
+        <label for="db" style="margin-top:8px">Diámetro de la segunda mitad (casas lejanas)</label><select id="db"></select>
+        <label for="k1" style="margin-top:8px">Casas con la llave abierta: <b id="kv"></b></label><input id="k1" type="range" min="1" max="12" step="1">
+        <label for="q1" style="margin-top:8px">Caudal por llave abierta: <b id="qv"></b> L/s</label><input id="q1" type="range" min="0.05" max="0.5" step="0.01" value="0.15">
+        <button id="pk" style="margin-top:6px">Hora pico (todas abiertas)</button>
+        
+        <div class="rt" style="margin-top:12px">
+          <label>Bomba al inicio de la red</label>
+          <button id="pb" role="switch" aria-checked="false">Bomba apagada</button>
+          <label for="hb" style="margin-top:8px">Altura que entrega la bomba: <b id="hv"></b> m</label>
+          <input id="hb" type="range" min="5" max="60" step="1" value="20">
+          <div class="m">La bomba se modela con altura constante y rendimiento de 60 %.</div>
+        </div>
+        <button class="p" id="reg" style="margin-top:14px;width:100%">Registrar corrida en la tabla</button>
+      </section>
+    </div>
+
+    <!-- Tabla de resultados tramo a tramo -->
+    <section class="card">
+      <h2>Pérdidas y presión en cada casa</h2>
+      <div class="sc" style="overflow-x:auto"><div id="tab"></div></div>
+      <p class="m">Cada fila es el tramo que llega a esa casa. Si la energía no alcanza, las casas más lejanas quedan sin suministro (0 kPa).</p>
+    </section>
+
+    <!-- Tabla histórica de corridas -->
+    <section class="card">
+      <h2>Tabla de corridas registradas</h2>
+      <div style="overflow-x:auto" id="tr2"></div>
+      <p class="m">Varía una variable a la vez (casas abiertas, caudal por llave, diámetros, material) y registra cada corrida. Con esta tabla armarás tu informe y tus conclusiones.</p>
+      <div class="row">
+        <div>
+          <label for="sep">Formato CSV</label>
+          <select id="sep">
+            <option value=";">Excel en español (; y coma decimal)</option>
+            <option value=",">Excel en inglés (, y punto decimal)</option>
+          </select>
+        </div>
+        <button id="csv">Exportar tabla de corridas</button>
+        <button id="csv2">Exportar detalle por casa (corrida actual)</button>
+        <button id="clr">Borrar tabla</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Cuadro de confirmación personalizado (sin window.confirm) -->
+<div id="modal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50">
+  <div class="card" style="max-width:400px;width:100%;margin:0">
+    <h2 id="mTitle">Confirmar acción</h2>
+    <p id="mMsg" class="m" style="color:var(--fg);margin-bottom:14px"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button id="mCancel">Cancelar</button>
+      <button class="p" id="mOk">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CFG={
+  q:.15, pmin:100/9.81, vmax:2.5, K:.5, nu:1.004e-6,
+  mats:{'PVC':.0015,'Polietileno':.007,'Acero galvanizado':.15},
+  dn:[['1/2″',16.3],['3/4″',21.7],['1″',27.2],['1 1/4″',34],['1 1/2″',39.8],['2″',51],['3″',76]]
+};
+const G=9.81, KPA=9.81, $=i=>document.getElementById(i), fm=(x,d=1)=>x.toFixed(d).replace('.',',');
+let P, S;
+
+// Cálculo del factor de fricción mediante Poiseuille (laminar) o Colebrook-White (turbulento)
+const ff=(Re,e,D)=>{
+  if(Re<2100) return 64/Re;
+  let f=.02;
+  for(let i=0;i<50;i++) f=1/(-2*Math.log10(e/D/3.7+2.51/(Re*Math.sqrt(f))))**2;
+  return f;
+};
+
+// Cálculo hidráulico de un segmento de tubería
+const seg=(Q,Ls,D,e)=>{
+  if(Q<=0) return {V:0,Re:0,f:0,hf:0};
+  const V=Q/(Math.PI*D*D/4), Re=V*D/CFG.nu, f=ff(Re,e,D);
+  return {V,Re,f,hf:f*Ls/D*V*V/(2*G)};
+};
+
+// Simulación paso a paso para kEff viviendas efectivamente abastecidas
+function calcStep(kReq, kEff, pw){
+  const N=P.N, Ls=P.L/N, q=S.q/1000, e=CFG.mats[S.m]/1000, sp=Math.ceil(N/2);
+  let E=0, E0=0, V0=0, pts=[], Vm=0, pm=Infinity, jm=-1, cum=0, dry=0;
+  const firstOpen = N - kReq;
+  const lastSupplied = firstOpen + kEff - 1;
+
+  for(let j=0; j<N; j++){
+    const D = CFG.dn[j<sp ? S.da : S.db][1]/1000;
+    let activeHouses = 0;
+    if(kEff > 0 && j <= lastSupplied){
+      const start = Math.max(j, firstOpen);
+      activeHouses = lastSupplied - start + 1;
+    }
+    const Q = q * activeHouses;
+    const r = seg(Q, Ls, D, e);
+    if(j===0){
+      V0 = r.V;
+      E = E0 = P.H + (pw ? S.hb : 0) - CFG.K * r.V * r.V / (2*G);
+    }
+    E -= r.hf;
+    cum += r.hf;
+    let p = E - r.V * r.V / (2*G);
+    const wantsWater = j >= firstOpen;
+    const isDry = wantsWater && (j > lastSupplied || p < 0);
+    if(isDry){ p = 0; dry++; }
+    pts.push({E: Math.max(E,0), p, Q, D, cum, dry: isDry, wantsWater, ...r});
+    Vm = Math.max(Vm, r.V);
+    if(wantsWater && p < pm){ pm = p; jm = j; }
+  }
+  return {E0, V0, pts, Vm, pm: pm===Infinity?0:pm, jm, cum, Q: kEff*q, dry, kEff};
+}
+
+// Regulación de demanda por presión positiva (evita presiones manométricas negativas irreales)
+function grav(k, pw=S.on){
+  let kEff = k;
+  let res = calcStep(k, kEff, pw);
+  while(res.dry > 0 && kEff > 0){
+    kEff--;
+    res = calcStep(k, kEff, pw);
+  }
+  return res;
+}
+
+// Modal de confirmación personalizado
+function askConfirm(msg, onAccept){
+  const m=$('modal');
+  $('mMsg').textContent=msg;
+  m.hidden=false;
+  m.style.display='flex';
+  const close=()=>{m.hidden=true;m.style.display='none'};
+  $('mCancel').onclick=close;
+  $('mOk').onclick=()=>{close();onAccept()};
+}
+
+function start(){
+  const v=i=>parseFloat($(i).value);
+  P={H:v('H'),L:v('L'),N:Math.round(v('N'))};
+  if([P.H,P.L,P.N].some(x=>!(x>0))||P.N<2){
+    $('err').textContent='Completa los datos con valores positivos (mínimo 2 casas).';
+    return;
+  }
+  $('err').textContent='';
+  S={m:'PVC',da:3,db:3,k:P.N,q:.15,on:false,hb:20,reg:[]};
+  $('m1').innerHTML=Object.keys(CFG.mats).map(x=>`<option>${x}</option>`).join('');
+  $('da').innerHTML=$('db').innerHTML=CFG.dn.map((x,i)=>`<option value="${i}">${x[0]} (D int. ${fm(x[1],1)} mm)</option>`).join('');
+  $('da').value=$('db').value=3;
+  $('k1').max=P.N;
+  $('k1').value=P.N;
+  $('q1').value=.15;
+  $('hb').value=20;
+  $('res').innerHTML=`Tanque a <b>${P.H} m</b> sobre las casas · red de <b>${P.L} m</b> con <b>${P.N}</b> casas (${fm(P.L/P.N,1)} m entre casas)`;
+  $('setup').hidden=true;
+  $('app').hidden=false;
+  renderAll();
+}
+
+function draw(g,g0){
+  const N=P.N,k=S.k,Hm=Math.max((P.H+S.hb)*1.12,14),x=m=>110+m/P.L*510,y=h=>Math.min(250-h/Hm*200,298),xs=j=>x((j+1)*P.L/N),hw=Math.min(22,(xs(1)-xs(0))*.8),pw=d=>2+d/10;
+  const pipe=(pts,w,fl)=>`<polyline points="${pts}" fill="none" stroke="var(--mut)" stroke-width="${w+2.5}" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${fl?'var(--w)':'var(--card)'}" stroke-width="${w}" stroke-linejoin="round"/>`+(fl?`<polyline points="${pts}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="3 9" class="fl"/>`:'');
+  let t=`<rect x="0" y="250" width="640" height="52" fill="var(--line)" opacity=".55"/><polygon points="0,250 0,${y(P.H)} 60,${y(P.H)} 100,250" fill="var(--line)" opacity=".55"/>`;
+  t+=`<rect x="8" y="${y(P.H)-26}" width="44" height="26" fill="var(--w)" opacity=".75" stroke="var(--mut)" stroke-width="1.5"/><text x="30" y="${y(P.H)-31}" text-anchor="middle">Tanque</text>`;
+  t+=pipe(`30,${y(P.H)} 30,270 72,270`,pw(CFG.dn[S.da][1]),g.Q>0);
+  g.pts.forEach((q,j)=>{t+=pipe(`${j?xs(j-1):96},270 ${xs(j)},270`,pw(q.D*1000),q.Q>0)});
+  const on=S.on;
+  t+=`<circle cx="84" cy="270" r="13" fill="var(--card)" stroke="${on?'var(--acc)':'var(--mut)'}" stroke-width="2"/><g class="${on?'sp':''}" stroke="${on?'var(--acc)':'var(--mut)'}" stroke-width="2.5"><line x1="84" y1="270" x2="84" y2="260"/><line x1="84" y1="270" x2="92.7" y2="275"/><line x1="84" y1="270" x2="75.3" y2="275"/></g>`;
+  t+=`<text x="84" y="296" text-anchor="middle" style="fill:${on?'var(--acc)':'var(--mut)'}">${on?'Bomba +'+S.hb+' m':'Bomba apagada'}</text>`;
+  t+=`<line x1="50" y1="${y(P.H)}" x2="630" y2="${y(P.H)}" stroke="var(--mut)" stroke-dasharray="1 4"/><text x="632" y="${y(P.H)+4}" style="font-size:10px">H = ${P.H} m</text>`;
+  t+=`<line x1="100" y1="${y(CFG.pmin)}" x2="630" y2="${y(CFG.pmin)}" stroke="var(--bad)" stroke-dasharray="6 4"/><text x="105" y="${y(CFG.pmin)-4}" style="fill:var(--bad)">Presión mínima: ${fm(CFG.pmin*KPA,0)} kPa</text>`;
+  const L2=(q,st)=>[`84,${y(P.H)}`,`100,${y(q.E0)}`].concat(q.pts.map((r,j)=>`${xs(j)},${y(r[st])}`)).join(' ');
+  if(g0)t+=`<polyline points="${L2(g0,'E')}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="2 3"/><polyline points="${L2(g0,'p')}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+  t+=`<polyline points="${L2(g,'E')}" fill="none" stroke="var(--acc)" stroke-width="2"/><polyline points="${L2(g,'p')}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3"/>`;
+  g.pts.forEach((q,j)=>{
+    const cx=xs(j),op=q.wantsWater,hasWater=op&&!q.dry,w=hw,hh=w*.8,by=250-hh;
+    t+=pipe(`${cx},270 ${cx},250`,2.5,hasWater);
+    t+=`<rect x="${cx-w/2}" y="${by}" width="${w}" height="${hh}" fill="var(--card)" stroke="${q.dry?'var(--bad)':'var(--mut)'}"/>`;
+    t+=`<polygon points="${cx-w/2-2},${by} ${cx},${by-w*.45} ${cx+w/2+2},${by}" fill="${q.dry?'var(--bad)':(op?'var(--warn)':'var(--mut)')}" opacity=".85"/>`;
+    t+=`<rect x="${cx-w*.12}" y="${250-hh*.55}" width="${w*.24}" height="${hh*.55}" fill="${hasWater?'var(--w)':'var(--mut)'}" opacity=".7"/>`;
+    if(w>=14)t+=`<rect x="${cx+w*.2}" y="${by+hh*.2}" width="${w*.22}" height="${w*.22}" fill="var(--w)" opacity=".5"/>`;
+    if(op){
+      const bad=q.p<CFG.pmin,bx=cx+w/2+4;
+      if(q.p>0) t+=`<rect x="${bx-2}" y="${y(q.p)}" width="4" height="${Math.max(250-y(q.p),0)}" fill="${bad?'var(--bad)':'var(--w)'}"/>`;
+      if(N<=12||j==N-1||j==g.jm)t+=`<text x="${bx}" y="${y(q.p)-5}" text-anchor="middle" style="fill:${bad?'var(--bad)':'var(--fg)'}">${q.dry?'Sin agua':fm(q.p*KPA,0)}</text>`
+    }
+    if(N<=15||(j+1)%5==0||j==N-1)t+=`<text x="${cx}" y="292" text-anchor="middle" style="font-size:10px">${j+1}</text>`
+  });
+  t+=`<text x="10" y="309" style="font-size:10px">Llaves abiertas: las ${k} casas más lejanas. Grosor de la tubería ∝ diámetro. Barra: presión en la casa (kPa)</text>`;
+  t+=`<line x1="430" y1="14" x2="460" y2="14" stroke="var(--acc)" stroke-width="2"/><text x="464" y="18">Línea de energía</text><line x1="430" y1="30" x2="460" y2="30" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3"/><text x="464" y="34">Línea piezométrica</text>`;
+  if(g0)t+=`<line x1="430" y1="46" x2="460" y2="46" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="2 3"/><text x="464" y="50">Sin bomba</text>`;
+  $('sv').innerHTML=t;
+}
+
+function rg(){
+  const g=grav(S.k),g0=S.on?grav(S.k,false):null,bad=g.pm<CFG.pmin;
+  draw(g,g0);
+  $('kv').textContent=S.k;$('qv').textContent=fm(S.q,2);$('hv').textContent=S.hb;
+  $('pb').textContent=S.on?'Bomba encendida':'Bomba apagada';$('pb').setAttribute('aria-checked',S.on);$('pb').className=S.on?'p':'';
+  $('ro').innerHTML=`<div><b>${fm(g.Q*1000,2)}</b><span>Caudal real entregado (L/s)</span></div><div><b>${fm(g.Vm,2)}</b><span>Velocidad máx. (m/s)</span></div><div><b>${fm(g.cum,1)}</b><span>Pérdida total (m)</span></div><div><b class="${bad?'no':'ok'}">${fm(g.pm*KPA,1)}</b><span>Presión mínima (kPa)</span></div>`+(S.on?`<div><b>${fm(9.81*g.Q*S.hb/.6,2)}</b><span>Potencia de la bomba (kW)</span></div>`:'');
+  
+  let msg = '';
+  if(g.dry > 0){
+    msg = `<span class="no">¡Déficit energético! De las ${S.k} llaves abiertas, las ${g.dry} casas más lejanas quedan SIN AGUA (0 kPa)</span> porque la energía se agota antes de llegar a ellas.`;
+  } else if(bad){
+    msg = `<span class="warn">La casa ${g.jm+1} (de ${P.N}) recibe agua, pero con baja presión (${fm(g.pm*KPA,1)} kPa < ${fm(CFG.pmin*KPA,0)} kPa).</span>`;
+  } else {
+    msg = `<span class="ok">Servicio óptimo: las ${S.k} casas abiertas reciben al menos ${fm(CFG.pmin*KPA,0)} kPa.</span>`;
+  }
+  if(S.on) msg += ` Sin bomba la presión mínima sería ${fm(g0.pm*KPA,1)} kPa` + (g0.dry>0 ? ` (${g0.dry} casas sin agua).` : '.');
+  $('est').innerHTML = msg;
+
+  $('tab').innerHTML=`<table><tr><th>Casa</th><th>Estado llave</th><th>Q tramo (L/s)</th><th>D (mm)</th><th>V (m/s)</th><th>Re</th><th>f</th><th>h<sub>L</sub> tramo (m)</th><th>Pérdida acum. (m)</th><th>% de H</th><th>Presión (kPa)</th>${S.on?'<th>Presión sin bomba (kPa)</th>':''}</tr>`+
+  g.pts.map((q,j)=>{
+    const st = !q.wantsWater ? 'cerrada' : (q.dry ? 'abierta (sin agua)' : 'abierta');
+    return`<tr><td>${j+1}</td><td class="${q.dry?'no':''}">${st}</td><td>${fm(q.Q*1000,3)}</td><td>${fm(q.D*1000,1)}</td><td>${fm(q.V,2)}</td><td>${fm(q.Re,0)}</td><td>${q.f?fm(q.f,4):'–'}</td><td>${fm(q.hf,3)}</td><td>${fm(q.cum,2)}</td><td>${fm(q.cum/P.H*100,1)}</td><td class="${q.wantsWater&&q.p<CFG.pmin?'no':''}">${fm(q.p*KPA,1)}</td>${S.on?`<td>${fm(g0.pts[j].p*KPA,1)}</td>`:''}</tr>`;
+  }).join('')+'</table>';
+}
+
+function renderAll(){rg();tr()}
+$('go').onclick=start;
+$('chg').onclick=()=>askConfirm('Se perderá el avance de la tabla actual. ¿Continuar?',()=>{$('app').hidden=true;$('setup').hidden=false});
+$('m1').onchange=e=>{S.m=e.target.value;rg()};$('da').onchange=e=>{S.da=+e.target.value;rg()};$('db').onchange=e=>{S.db=+e.target.value;rg()};
+$('k1').oninput=e=>{S.k=+e.target.value;rg()};$('pk').onclick=()=>{S.k=P.N;$('k1').value=P.N;rg()};
+
+function tr(){
+  const r=S.reg;
+  $('tr2').innerHTML=r.length?`<table><tr><th>N.º</th><th>Material</th><th>D 1.ª mitad (mm)</th><th>D 2.ª mitad (mm)</th><th>Llaves abiertas</th><th>Casas sin agua</th><th>q por llave (L/s)</th><th>Bomba (m)</th><th>Q real (L/s)</th><th>V máx (m/s)</th><th>Pérdida total (m)</th><th>Presión mín. (kPa)</th><th></th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td>${x.m}</td><td>${fm(x.da,1)}</td><td>${fm(x.db,1)}</td><td>${x.k}</td><td class="${x.dry>0?'no':''}">${x.dry}</td><td>${fm(x.q,2)}</td><td>${x.hb?fm(x.hb,0):'apagada'}</td><td>${fm(x.Q,3)}</td><td>${fm(x.Vm,2)}</td><td>${fm(x.cum,2)}</td><td class="${x.pm<CFG.pmin?'no':''}">${fm(x.pm*KPA,1)}</td><td><button data-i="${i}" aria-label="Borrar corrida ${i+1}">×</button></td></tr>`).join('')}</table>`:'<p class="m">Aún no hay corridas. Ajusta el diseño y pulsa «Registrar corrida en la tabla».</p>';
+}
+
+function dl(rows, filename='acueducto.csv', mime='text/csv;charset=utf-8'){
+  const sp=$('sep').value;
+  const content = typeof rows === 'string' ? rows : '\ufeff'+rows.map(a=>a.map(x=>sp==';'?String(x).replace('.',','):x).join(sp)).join('\r\n');
+  const b=new Blob([content],{type:mime}), a=document.createElement('a');
+  a.href=URL.createObjectURL(b);
+  a.download=filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+const meta=()=>[['H tanque [m]',P.H],['L red [m]',P.L],['N casas',P.N],[]];
+// ... existing code ... -->

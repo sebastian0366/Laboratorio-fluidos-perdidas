@@ -1,16 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escenario · Acueducto de una vereda</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--fg:#1b2530;--mut:#5a6876;--line:#d3dae1;--acc:#1c5d99;--w:#5b9bd5;--warn:#a8500a;--bad:#b3261e;--ok:#2e7d32}
 @media(prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1b2128;--fg:#e3e7eb;--mut:#98a5b2;--line:#323d49;--acc:#6aa9e0;--w:#4a8cc4;--warn:#e69a4c;--bad:#ef7b72;--ok:#78c07c}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 Georgia,serif;background:var(--bg);color:var(--fg)}
-header{padding:16px 24px 14px;border-bottom:2px solid var(--fg);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:1.3rem;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
-.inst{margin-top:6px;font:500 .85rem/1.4 system-ui,sans-serif;color:var(--fg)}.inst span{display:block;color:var(--mut);font-weight:400}
-.logo-utp{height:68px;width:auto;flex-shrink:0}
+header{padding:16px 24px 12px;border-bottom:2px solid var(--fg);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.h-info{flex:1;min-width:260px}h1{font-size:1.3rem;margin:0}header p{margin:3px 0 0;color:var(--mut);font-size:.9rem}.inst{margin-top:6px;font-size:.86rem;line-height:1.4;color:var(--fg)}.inst span{display:block;color:var(--mut)}.inst b{color:var(--fg);font-weight:600}.logo-box{background:#fff;padding:6px 10px;border-radius:4px;border:1px solid var(--line);display:flex;align-items:center}.logo-box img{height:68px;width:auto;display:block}
 main{max-width:1180px;margin:0 auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:14px}
 h2{font-size:1rem;margin:0 0 8px}label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:2px}
 input,select,button{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg)}
@@ -24,152 +19,47 @@ input[type=range]{width:100%;padding:0}.rt{border-top:1px solid var(--line);padd
 .ok{color:var(--ok)}.no{color:var(--bad)}.warn{color:var(--warn)}
 table{border-collapse:collapse;width:100%;font:.85rem system-ui,sans-serif}th,td{border:1px solid var(--line);padding:4px 6px;text-align:right}th{background:var(--bg)}
 .fl{animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}.sp{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.fl,.sp{animation:none}}
-</style>
-</head>
-<body>
-<header>
-  <div>
-    <h1>Escenario · Pérdidas de energía en la red de una vereda</h1>
-    <p>¿Cuánta energía pierde el agua en cada tramo y cuánta presión le llega a cada casa?</p>
-    <div class="inst">
-      Universidad Tecnológica de Pereira
-      <span>Facultad de Mecánica Aplicada</span>
-      <span>Simulador diseñado por: MSc. Sebastián Agudelo</span>
-    </div>
-  </div>
-  <!-- Logotipo institucional UTP vectorial -->
-  <svg class="logo-utp" viewBox="0 0 420 265" role="img" aria-label="Logo Universidad Tecnológica de Pereira">
-    <polygon points="10,45 55,0 55,155 10,155" fill="#B5BD00"/>
-    <polygon points="55,120 140,120 105,155 55,155" fill="#7D745C"/>
-    <polygon points="105,40 140,40 140,120 105,155" fill="#174A3C"/>
-    <polygon points="105,40 140,5 215,5 180,40" fill="#109A48"/>
-    <polygon points="180,40 215,5 290,5 255,40" fill="#183863"/>
-    <polygon points="180,40 215,40 215,155 180,155" fill="#1A75BB"/>
-    <polygon points="255,40 290,5 375,5 410,40" fill="#E31C24"/>
-    <polygon points="375,40 410,40 410,80 375,115" fill="#F37021"/>
-    <polygon points="295,80 375,80 375,115 295,115" fill="#FDB913"/>
-    <polygon points="295,80 330,115 330,155 295,155" fill="#7B1831"/>
-    <text x="210" y="202" text-anchor="middle" style="font:700 35px 'Trebuchet MS',system-ui,sans-serif;fill:var(--fg);letter-spacing:-0.5px">Universidad Tecnológica</text>
-    <text x="210" y="242" text-anchor="middle" style="font:700 35px 'Trebuchet MS',system-ui,sans-serif;fill:var(--fg);letter-spacing:-0.5px">de Pereira</text>
-  </svg>
-</header>
+</style></head><body>
+<header><div class="h-info"><h1>Escenario · Pérdidas de energía en la red de una vereda</h1><p>¿Cuánta energía pierde el agua en cada tramo y cuánta presión le llega a cada casa?</p><div class="inst"><b>Universidad Tecnológica de Pereira</b><span>Facultad de Mecánica Aplicada</span><span>Simulador diseñado por: <b>MSc. Sebastián Agudelo</b></span></div></div><div class="logo-box"><img src="data:image/png;base64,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" alt="Logo Universidad Tecnológica de Pereira"></div></header>
 <main>
-  <!-- Configuración inicial -->
-  <section class="card" id="setup">
-    <h2>Datos asignados por el docente</h2>
-    <div class="row">
-      <div><label for="H">Altura del tanque sobre las casas (m)</label><input id="H" type="number" value="25" min="5" max="150"></div>
-      <div><label for="L">Longitud de la red (m)</label><input id="L" type="number" value="600" min="50" max="3000"></div>
-      <div><label for="N">Número de casas</label><input id="N" type="number" value="12" min="2" max="30"></div>
-      <button class="p" id="go">Iniciar</button>
-    </div>
-    <p class="m" id="err" role="alert"></p>
-  </section>
-
-  <!-- Simulador principal -->
-  <div id="app" hidden>
-    <section class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <div class="m" id="res"></div>
-        <button id="chg">Cambiar datos</button>
-      </div>
-    </section>
-
-    <div class="g2">
-      <!-- Perfil energético SVG -->
-      <section class="card">
-        <h2>La energía a lo largo de la tubería</h2>
-        <svg id="sv" viewBox="0 0 640 312" role="img" aria-label="Perfil de la red con línea de energía y línea piezométrica"></svg>
-        <div class="ro" id="ro"></div>
-        <p id="est"></p>
-      </section>
-
-      <!-- Panel de control y diseño -->
-      <section class="card">
-        <h2>Tu diseño</h2>
-        <label for="m1">Material</label><select id="m1"></select>
-        <label for="da" style="margin-top:8px">Diámetro de la primera mitad de la red (cerca del tanque)</label><select id="da"></select>
-        <label for="db" style="margin-top:8px">Diámetro de la segunda mitad (casas lejanas)</label><select id="db"></select>
-        <label for="k1" style="margin-top:8px">Casas con la llave abierta: <b id="kv"></b></label><input id="k1" type="range" min="1" max="12" step="1">
-        <label for="q1" style="margin-top:8px">Caudal por llave abierta: <b id="qv"></b> L/s</label><input id="q1" type="range" min="0.05" max="0.5" step="0.01" value="0.15">
-        <button id="pk" style="margin-top:6px">Hora pico (todas abiertas)</button>
-        
-        <div class="rt" style="margin-top:12px">
-          <label>Bomba al inicio de la red</label>
-          <button id="pb" role="switch" aria-checked="false">Bomba apagada</button>
-          <label for="hb" style="margin-top:8px">Altura que entrega la bomba: <b id="hv"></b> m</label>
-          <input id="hb" type="range" min="5" max="60" step="1" value="20">
-          <div class="m">La bomba se modela con altura constante y rendimiento de 60 %.</div>
-        </div>
-        <button class="p" id="reg" style="margin-top:14px;width:100%">Registrar corrida en la tabla</button>
-      </section>
-    </div>
-
-    <!-- Tabla de resultados tramo a tramo -->
-    <section class="card">
-      <h2>Pérdidas y presión en cada casa</h2>
-      <div class="sc" style="overflow-x:auto"><div id="tab"></div></div>
-      <p class="m">Cada fila es el tramo que llega a esa casa. Si la energía no alcanza, las casas más lejanas quedan sin suministro (0 kPa).</p>
-    </section>
-
-    <!-- Tabla histórica de corridas -->
-    <section class="card">
-      <h2>Tabla de corridas registradas</h2>
-      <div style="overflow-x:auto" id="tr2"></div>
-      <p class="m">Varía una variable a la vez (casas abiertas, caudal por llave, diámetros, material) y registra cada corrida. Con esta tabla armarás tu informe y tus conclusiones.</p>
-      <div class="row">
-        <div>
-          <label for="sep">Formato CSV</label>
-          <select id="sep">
-            <option value=";">Excel en español (; y coma decimal)</option>
-            <option value=",">Excel en inglés (, y punto decimal)</option>
-          </select>
-        </div>
-        <button id="csv">Exportar tabla de corridas</button>
-        <button id="csv2">Exportar detalle por casa (corrida actual)</button>
-        <button id="clr">Borrar tabla</button>
-      </div>
-    </section>
-  </div>
-</main>
-
-<!-- Cuadro de confirmación personalizado (sin window.confirm) -->
-<div id="modal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50">
-  <div class="card" style="max-width:400px;width:100%;margin:0">
-    <h2 id="mTitle">Confirmar acción</h2>
-    <p id="mMsg" class="m" style="color:var(--fg);margin-bottom:14px"></p>
-    <div class="row" style="justify-content:flex-end">
-      <button id="mCancel">Cancelar</button>
-      <button class="p" id="mOk">Aceptar</button>
-    </div>
-  </div>
-</div>
-
+<section class="card" id="setup"><h2>Datos asignados por el docente</h2>
+<div class="row">
+<div><label for="H">Altura del tanque sobre las casas (m)</label><input id="H" type="number" value="25" min="5" max="150"></div>
+<div><label for="L">Longitud de la red (m)</label><input id="L" type="number" value="600" min="50" max="3000"></div>
+<div><label for="N">Número de casas</label><input id="N" type="number" value="12" min="2" max="30"></div>
+<button class="p" id="go">Iniciar</button></div><p class="m" id="err" role="alert"></p></section>
+<div id="app" hidden>
+<section class="card"><div class="row"><div class="m" id="res"></div><button id="chg">Cambiar datos</button></div></section>
+<div class="g2">
+<section class="card"><h2>La energía a lo largo de la tubería</h2><svg id="sv" viewBox="0 0 640 312" role="img" aria-label="Perfil de la red con línea de energía y línea piezométrica"></svg>
+<div class="ro" id="ro"></div><p id="est"></p></section>
+<section class="card"><h2>Tu diseño</h2>
+<label for="m1">Material</label><select id="m1"></select>
+<label for="da" style="margin-top:8px">Diámetro de la primera mitad de la red (cerca del tanque)</label><select id="da"></select>
+<label for="db" style="margin-top:8px">Diámetro de la segunda mitad (casas lejanas)</label><select id="db"></select>
+<label for="k1" style="margin-top:8px">Casas con la llave abierta: <b id="kv"></b></label><input id="k1" type="range" min="1" max="12" step="1">
+<label for="q1" style="margin-top:8px">Caudal por llave abierta: <b id="qv"></b> L/s</label><input id="q1" type="range" min="0.05" max="0.5" step="0.01" value="0.15">
+<button id="pk" style="margin-top:6px">Hora pico (todas abiertas)</button>
+<div class="rt" style="margin-top:12px"><label>Bomba al inicio de la red</label><button id="pb" role="switch" aria-checked="false">Bomba apagada</button>
+<label for="hb" style="margin-top:8px">Altura que entrega la bomba: <b id="hv"></b> m</label><input id="hb" type="range" min="5" max="60" step="1" value="20">
+<div class="m">La bomba se modela con altura constante y rendimiento de 60 %.</div></div>
+<button class="p" id="reg" style="margin-top:14px;width:100%">Registrar corrida en la tabla</button></section></div>
+<section class="card"><h2>Pérdidas y presión en cada casa</h2><div class="sc" style="overflow-x:auto"><div id="tab"></div></div>
+<p class="m">Cada fila es el tramo que llega a esa casa. Si la energía no alcanza, las casas más lejanas quedan sin suministro (0 kPa).</p></section>
+<section class="card"><h2>Tabla de corridas registradas</h2><div style="overflow-x:auto" id="tr2"></div>
+<p class="m">Varía una variable a la vez (casas abiertas, caudal por llave, diámetros, material) y registra cada corrida. Con esta tabla armarás tu informe y tus conclusiones.</p>
+<div class="row"><div><label for="sep">Formato CSV</label><select id="sep"><option value=";">Excel en español (; y coma decimal)</option><option value=",">Excel en inglés (, y punto decimal)</option></select></div>
+<button id="csv">Exportar tabla de corridas</button><button id="csv2">Exportar detalle por casa (corrida actual)</button><button id="clr">Borrar tabla</button></div></section>
+</div></main>
 <script>
-const CFG={
-  q:.15, pmin:100/9.81, vmax:2.5, K:.5, nu:1.004e-6,
-  mats:{'PVC':.0015,'Polietileno':.007,'Acero galvanizado':.15},
-  dn:[['1/2″',16.3],['3/4″',21.7],['1″',27.2],['1 1/4″',34],['1 1/2″',39.8],['2″',51],['3″',76]]
-};
-const G=9.81, KPA=9.81, $=i=>document.getElementById(i), fm=(x,d=1)=>x.toFixed(d).replace('.',',');
-let P, S;
+const CFG={q:.15,pmin:100/9.81,vmax:2.5,K:.5,nu:1.004e-6,
+mats:{'PVC':.0015,'Polietileno':.007,'Acero galvanizado':.15},
+dn:[['1/2″',16.3],['3/4″',21.7],['1″',27.2],['1 1/4″',34],['1 1/2″',39.8],['2″',51],['3″',76]]};
+const G=9.81,KPA=9.81,$=i=>document.getElementById(i),fm=(x,d=1)=>x.toFixed(d).replace('.',',');
+let P,S;
+const ff=(Re,e,D)=>{if(Re<2100)return 64/Re;let f=.02;for(let i=0;i<50;i++)f=1/(-2*Math.log10(e/D/3.7+2.51/(Re*Math.sqrt(f))))**2;return f};
+const seg=(Q,Ls,D,e)=>{if(Q<=0)return{V:0,Re:0,f:0,hf:0};const V=Q/(Math.PI*D*D/4),Re=V*D/CFG.nu,f=ff(Re,e,D);return{V,Re,f,hf:f*Ls/D*V*V/(2*G)}};
 
-// Cálculo del factor de fricción mediante Poiseuille (laminar) o Colebrook-White (turbulento)
-const ff=(Re,e,D)=>{
-  if(Re<2100) return 64/Re;
-  let f=.02;
-  for(let i=0;i<50;i++) f=1/(-2*Math.log10(e/D/3.7+2.51/(Re*Math.sqrt(f))))**2;
-  return f;
-};
-
-// Cálculo hidráulico de un segmento de tubería
-const seg=(Q,Ls,D,e)=>{
-  if(Q<=0) return {V:0,Re:0,f:0,hf:0};
-  const V=Q/(Math.PI*D*D/4), Re=V*D/CFG.nu, f=ff(Re,e,D);
-  return {V,Re,f,hf:f*Ls/D*V*V/(2*G)};
-};
-
-// Simulación paso a paso para kEff viviendas efectivamente abastecidas
 function calcStep(kReq, kEff, pw){
   const N=P.N, Ls=P.L/N, q=S.q/1000, e=CFG.mats[S.m]/1000, sp=Math.ceil(N/2);
   let E=0, E0=0, V0=0, pts=[], Vm=0, pm=Infinity, jm=-1, cum=0, dry=0;
@@ -202,7 +92,6 @@ function calcStep(kReq, kEff, pw){
   return {E0, V0, pts, Vm, pm: pm===Infinity?0:pm, jm, cum, Q: kEff*q, dry, kEff};
 }
 
-// Regulación de demanda por presión positiva (evita presiones manométricas negativas irreales)
 function grav(k, pw=S.on){
   let kEff = k;
   let res = calcStep(k, kEff, pw);
@@ -213,37 +102,17 @@ function grav(k, pw=S.on){
   return res;
 }
 
-// Modal de confirmación personalizado
-function askConfirm(msg, onAccept){
-  const m=$('modal');
-  $('mMsg').textContent=msg;
-  m.hidden=false;
-  m.style.display='flex';
-  const close=()=>{m.hidden=true;m.style.display='none'};
-  $('mCancel').onclick=close;
-  $('mOk').onclick=()=>{close();onAccept()};
-}
-
 function start(){
   const v=i=>parseFloat($(i).value);
   P={H:v('H'),L:v('L'),N:Math.round(v('N'))};
-  if([P.H,P.L,P.N].some(x=>!(x>0))||P.N<2){
-    $('err').textContent='Completa los datos con valores positivos (mínimo 2 casas).';
-    return;
-  }
+  if([P.H,P.L,P.N].some(x=>!(x>0))||P.N<2){$('err').textContent='Completa los datos con valores positivos (mínimo 2 casas).';return}
   $('err').textContent='';
   S={m:'PVC',da:3,db:3,k:P.N,q:.15,on:false,hb:20,reg:[]};
   $('m1').innerHTML=Object.keys(CFG.mats).map(x=>`<option>${x}</option>`).join('');
   $('da').innerHTML=$('db').innerHTML=CFG.dn.map((x,i)=>`<option value="${i}">${x[0]} (D int. ${fm(x[1],1)} mm)</option>`).join('');
-  $('da').value=$('db').value=3;
-  $('k1').max=P.N;
-  $('k1').value=P.N;
-  $('q1').value=.15;
-  $('hb').value=20;
+  $('da').value=$('db').value=3;$('k1').max=P.N;$('k1').value=P.N;$('q1').value=.15;$('hb').value=20;
   $('res').innerHTML=`Tanque a <b>${P.H} m</b> sobre las casas · red de <b>${P.L} m</b> con <b>${P.N}</b> casas (${fm(P.L/P.N,1)} m entre casas)`;
-  $('setup').hidden=true;
-  $('app').hidden=false;
-  renderAll();
+  $('setup').hidden=true;$('app').hidden=false;renderAll()
 }
 
 function draw(g,g0){
@@ -278,7 +147,7 @@ function draw(g,g0){
   t+=`<text x="10" y="309" style="font-size:10px">Llaves abiertas: las ${k} casas más lejanas. Grosor de la tubería ∝ diámetro. Barra: presión en la casa (kPa)</text>`;
   t+=`<line x1="430" y1="14" x2="460" y2="14" stroke="var(--acc)" stroke-width="2"/><text x="464" y="18">Línea de energía</text><line x1="430" y1="30" x2="460" y2="30" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3"/><text x="464" y="34">Línea piezométrica</text>`;
   if(g0)t+=`<line x1="430" y1="46" x2="460" y2="46" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="2 3"/><text x="464" y="50">Sin bomba</text>`;
-  $('sv').innerHTML=t;
+  $('sv').innerHTML=t
 }
 
 function rg(){
@@ -302,30 +171,24 @@ function rg(){
   $('tab').innerHTML=`<table><tr><th>Casa</th><th>Estado llave</th><th>Q tramo (L/s)</th><th>D (mm)</th><th>V (m/s)</th><th>Re</th><th>f</th><th>h<sub>L</sub> tramo (m)</th><th>Pérdida acum. (m)</th><th>% de H</th><th>Presión (kPa)</th>${S.on?'<th>Presión sin bomba (kPa)</th>':''}</tr>`+
   g.pts.map((q,j)=>{
     const st = !q.wantsWater ? 'cerrada' : (q.dry ? 'abierta (sin agua)' : 'abierta');
-    return`<tr><td>${j+1}</td><td class="${q.dry?'no':''}">${st}</td><td>${fm(q.Q*1000,3)}</td><td>${fm(q.D*1000,1)}</td><td>${fm(q.V,2)}</td><td>${fm(q.Re,0)}</td><td>${q.f?fm(q.f,4):'–'}</td><td>${fm(q.hf,3)}</td><td>${fm(q.cum,2)}</td><td>${fm(q.cum/P.H*100,1)}</td><td class="${q.wantsWater&&q.p<CFG.pmin?'no':''}">${fm(q.p*KPA,1)}</td>${S.on?`<td>${fm(g0.pts[j].p*KPA,1)}</td>`:''}</tr>`;
-  }).join('')+'</table>';
+    return`<tr><td>${j+1}</td><td class="${q.dry?'no':''}">${st}</td><td>${fm(q.Q*1000,3)}</td><td>${fm(q.D*1000,1)}</td><td>${fm(q.V,2)}</td><td>${fm(q.Re,0)}</td><td>${q.f?fm(q.f,4):'–'}</td><td>${fm(q.hf,3)}</td><td>${fm(q.cum,2)}</td><td>${fm(q.cum/P.H*100,1)}</td><td class="${q.wantsWater&&q.p<CFG.pmin?'no':''}">${fm(q.p*KPA,1)}</td>${S.on?`<td>${fm(g0.pts[j].p*KPA,1)}</td>`:''}</tr>`
+  }).join('')+'</table>'
 }
 
 function renderAll(){rg();tr()}
 $('go').onclick=start;
-$('chg').onclick=()=>askConfirm('Se perderá el avance de la tabla actual. ¿Continuar?',()=>{$('app').hidden=true;$('setup').hidden=false});
+$('chg').onclick=()=>{if(confirm('Se perderá el avance de la tabla actual. ¿Continuar?')){$('app').hidden=true;$('setup').hidden=false}};
 $('m1').onchange=e=>{S.m=e.target.value;rg()};$('da').onchange=e=>{S.da=+e.target.value;rg()};$('db').onchange=e=>{S.db=+e.target.value;rg()};
 $('k1').oninput=e=>{S.k=+e.target.value;rg()};$('pk').onclick=()=>{S.k=P.N;$('k1').value=P.N;rg()};
 
-function tr(){
-  const r=S.reg;
-  $('tr2').innerHTML=r.length?`<table><tr><th>N.º</th><th>Material</th><th>D 1.ª mitad (mm)</th><th>D 2.ª mitad (mm)</th><th>Llaves abiertas</th><th>Casas sin agua</th><th>q por llave (L/s)</th><th>Bomba (m)</th><th>Q real (L/s)</th><th>V máx (m/s)</th><th>Pérdida total (m)</th><th>Presión mín. (kPa)</th><th></th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td>${x.m}</td><td>${fm(x.da,1)}</td><td>${fm(x.db,1)}</td><td>${x.k}</td><td class="${x.dry>0?'no':''}">${x.dry}</td><td>${fm(x.q,2)}</td><td>${x.hb?fm(x.hb,0):'apagada'}</td><td>${fm(x.Q,3)}</td><td>${fm(x.Vm,2)}</td><td>${fm(x.cum,2)}</td><td class="${x.pm<CFG.pmin?'no':''}">${fm(x.pm*KPA,1)}</td><td><button data-i="${i}" aria-label="Borrar corrida ${i+1}">×</button></td></tr>`).join('')}</table>`:'<p class="m">Aún no hay corridas. Ajusta el diseño y pulsa «Registrar corrida en la tabla».</p>';
-}
-
-function dl(rows, filename='acueducto.csv', mime='text/csv;charset=utf-8'){
-  const sp=$('sep').value;
-  const content = typeof rows === 'string' ? rows : '\ufeff'+rows.map(a=>a.map(x=>sp==';'?String(x).replace('.',','):x).join(sp)).join('\r\n');
-  const b=new Blob([content],{type:mime}), a=document.createElement('a');
-  a.href=URL.createObjectURL(b);
-  a.download=filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
+function tr(){const r=S.reg;$('tr2').innerHTML=r.length?`<table><tr><th>N.º</th><th>Material</th><th>D 1.ª mitad (mm)</th><th>D 2.ª mitad (mm)</th><th>Llaves abiertas</th><th>Casas sin agua</th><th>q por llave (L/s)</th><th>Bomba (m)</th><th>Q real (L/s)</th><th>V máx (m/s)</th><th>Pérdida total (m)</th><th>Presión mín. (kPa)</th><th></th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td>${x.m}</td><td>${fm(x.da,1)}</td><td>${fm(x.db,1)}</td><td>${x.k}</td><td class="${x.dry>0?'no':''}">${x.dry}</td><td>${fm(x.q,2)}</td><td>${x.hb?fm(x.hb,0):'apagada'}</td><td>${fm(x.Q,3)}</td><td>${fm(x.Vm,2)}</td><td>${fm(x.cum,2)}</td><td class="${x.pm<CFG.pmin?'no':''}">${fm(x.pm*KPA,1)}</td><td><button data-i="${i}" aria-label="Borrar corrida ${i+1}">×</button></td></tr>`).join('')}</table>`:'<p class="m">Aún no hay corridas. Ajusta el diseño y pulsa «Registrar corrida en la tabla».</p>'}
+function dl(rows){const sp=$('sep').value,b=new Blob(['﻿'+rows.map(a=>a.map(x=>sp==';'?String(x).replace('.',','):x).join(sp)).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='acueducto.csv';a.click();URL.revokeObjectURL(a.href)}
 const meta=()=>[['H tanque [m]',P.H],['L red [m]',P.L],['N casas',P.N],[]];
-// ... existing code ... -->
+$('reg').onclick=()=>{const g=grav(S.k);S.reg.push({m:S.m,da:CFG.dn[S.da][1],db:CFG.dn[S.db][1],k:S.k,dry:g.dry,q:S.q,hb:S.on?S.hb:0,Q:g.Q*1000,Vm:g.Vm,cum:g.cum,pm:g.pm});tr()};
+$('tr2').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){S.reg.splice(+i,1);tr()}};
+$('clr').onclick=()=>{if(confirm('¿Borrar todas las corridas registradas?')){S.reg=[];tr()}};
+$('pb').onclick=()=>{S.on=!S.on;rg()};$('hb').oninput=e=>{S.hb=+e.target.value;rg()};
+$('q1').oninput=e=>{S.q=+e.target.value;rg()};
+$('csv').onclick=()=>dl(meta().concat([['N','Material','D 1a mitad [mm]','D 2a mitad [mm]','Llaves abiertas','Casas sin agua','q por llave [L/s]','Bomba [m]','Q real [L/s]','V max [m/s]','Perdida total [m]','Presion min [kPa]']],S.reg.map((x,i)=>[i+1,x.m,x.da.toFixed(1),x.db.toFixed(1),x.k,x.dry,x.q.toFixed(2),x.hb,x.Q.toFixed(3),x.Vm.toFixed(3),x.cum.toFixed(3),(x.pm*KPA).toFixed(1)])));
+$('csv2').onclick=()=>{const g=grav(S.k);dl(meta().concat([['Material',S.m],['Llaves abiertas',S.k],['Casas sin agua',g.dry],['q por llave [L/s]',S.q],['Bomba [m]',S.on?S.hb:0],[],['Casa','Estado llave','Q tramo [L/s]','D [mm]','V [m/s]','Re','f','hL tramo [m]','Perdida acum. [m]','% de H','Presion [kPa]']],g.pts.map((q,j)=>[j+1,!q.wantsWater?'cerrada':(q.dry?'sin agua':'abierta'),(q.Q*1000).toFixed(3),(q.D*1000).toFixed(1),q.V.toFixed(3),Math.round(q.Re),q.f.toFixed(4),q.hf.toFixed(4),q.cum.toFixed(3),(q.cum/P.H*100).toFixed(2),(q.p*KPA).toFixed(2)])))};
+</script></body></html>
